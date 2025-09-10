@@ -374,7 +374,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
       bottomNavigationBar: BottomAppBar(
         shape: const CircularNotchedRectangle(),
-        notchMargin: 8,
+        notchMargin: 5,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: List.generate(4, (index) {
@@ -402,8 +402,8 @@ class _MyHomePageState extends State<MyHomePage> {
                     builder: (context, color, _) {
                       return SvgPicture.asset(
                         icons[index],
-                        height: 28,
-                        width: 28,
+                        height: 20,
+                        width: 20,
                         color: color,
                       );
                     },
@@ -428,23 +428,28 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       floatingActionButton: Container(
-        height: 72,  // outer circle size
-        width: 72,
+        height: 60,  // outer circle size
+        width: 60,
         decoration: BoxDecoration(
+
           shape: BoxShape.circle,
           color: Colors.grey[200], // outer circle light color
         ),
         child: Center(
-          child: FloatingActionButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => FormPage()),
-              );
-            },
-            backgroundColor: Color(0xFF32B780), // inner circle green
-            shape: const CircleBorder(),
-            child: const Icon(Icons.add, size: 32, color: Colors.white), // white plus
+          child: SizedBox(
+            height: 35,
+            width: 35,
+            child: FloatingActionButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => FormPage()),
+                );
+              },
+              backgroundColor: Color(0xFF32B780),
+              shape: const CircleBorder(),
+              child: const Icon(Icons.add, size: 20, color: Colors.white), // white plus
+            ),
           ),
         ),
       ),
